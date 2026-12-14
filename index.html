@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Power Level">
+<meta name="theme-color" content="#07051a">
+<title>Power Level</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120a2b'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="topbar">
+      <div class="logo display">POWER<span> LEVEL</span></div>
+      <div class="topchips">
+        <div class="chip" id="chip-mult" title="Permanent multiplier">🌀 <b id="mult-val">×1</b></div>
+        <button class="chip iconbtn" id="btn-settings" aria-label="Settings">⚙️</button>
+      </div>
+    </div>
+    <div class="arclabel" id="arclabel"></div>
+    <div class="power">
+      <div class="lbl">POWER LEVEL</div>
+      <div class="num" id="pnum">0</div>
+      <div class="rates">
+        <span class="rate" id="r-sec">⚡ 0 / sec</span>
+        <span class="rate m" id="r-tap">👆 +1 / tap</span>
+        <span class="rate g" id="r-tp">⭐ 0 TP</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="views">
+    <section id="v-train" class="view">
+      <div id="stage" aria-label="Tap to train">
+        <div class="aura-wrap" id="aura-wrap"></div>
+        <div class="ground-ring"></div>
+        <div class="hero-wrap" id="hero-wrap"></div>
+        <div id="floats"></div>
+        <div class="taphint" id="taphint">Tap to train!</div>
+      </div>
+      <div id="stats">
+        <div class="stat str"><div class="n">💪 Strength</div><div class="v" id="st-str">0</div><div class="b"><i id="sb-str"></i></div></div>
+        <div class="stat spd"><div class="n">💨 Speed</div><div class="v" id="st-spd">0</div><div class="b"><i id="sb-spd"></i></div></div>
+        <div class="stat spi"><div class="n">✨ Spirit</div><div class="v" id="st-spi">0</div><div class="b"><i id="sb-spi"></i></div></div>
+      </div>
+      <div class="uph">
+        <h3 class="display">TRAINING</h3>
+        <div class="modes" id="modes"><button data-m="1">×1</button><button data-m="10">×10</button><button data-m="max">MAX</button></div>
+      </div>
+      <div id="ups"></div>
+    </section>
+    <section id="v-rivals" class="view scroll hidden"></section>
+    <section id="v-story" class="view scroll hidden"></section>
+    <section id="v-arc" class="view scroll hidden"></section>
+  </main>
+
+  <nav id="nav">
+    <button data-tab="train" class="on"><span class="ic">🥋</span>Train</button>
+    <button data-tab="rivals"><span class="ic">🏆</span>Rivals</button>
+    <button data-tab="story"><span class="ic">📖</span>Story</button>
+    <button data-tab="arc"><span class="ic">🌀</span>Arc<i class="dot hidden" id="arc-dot"></i></button>
+  </nav>
+
+  <div id="away" class="away hidden">
+    <div class="moon">🌙</div>
+    <div class="bt"><b class="display">WHILE YOU WERE AWAY</b><small id="away-text"></small></div>
+    <div class="bb"><button class="btn claim" id="away-claim">CLAIM</button><button class="btn dbl" id="away-2x">▶ 2×<small>demo ad</small></button></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div id="modal-root"></div>
+  <div id="scene-root"></div>
+</div>
+<script src="core.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
